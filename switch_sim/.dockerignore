@@ -1,0 +1,9 @@
+# 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+issuer
+acquirer_switch
+atm_host_client
+*.db
+*.jrnl
+*.o
+audit.log
+issuer_*

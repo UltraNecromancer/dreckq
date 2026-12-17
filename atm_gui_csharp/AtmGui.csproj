@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    C# WinForms ATM GUI. This is the "managed application" layer of a real ATM:
+    it P/Invokes the native XFS device DLL (xfs3x.dll) and a small crypto DLL
+    (labcrypto.dll), and talks to the acquirer switch over TCP.
+
+    Build on Windows (needs the .NET SDK 8+, or Visual Studio 2022 with the
+    ".NET desktop development" workload):
+        dotnet build -c Release
+    Then copy xfs3x.dll, labcrypto.dll, xfs_registry.ini and conf\ next to the
+    produced AtmGui.exe (see README.md).
+  -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AssemblyName>AtmGui</AssemblyName>
+    <Platforms>x64</Platforms>
+  </PropertyGroup>
+</Project>

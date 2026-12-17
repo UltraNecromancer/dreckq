@@ -1,0 +1,45 @@
+# docker-compose.yml — the full ATM ecosystem as containers on an isolated network.
+#
+#   docker compose up --build -d
+#   docker compose exec switch ./atm_host_client 8000 4000000000000000 ATM01 1234
+#   docker compose exec switch ./atm_host_client 20000 5100000000000000 ATM02 1234
+#   docker compose exec switch cat audit.log
+#   docker compose restart issuer-a        # persistence + reversal-on-startup survive
+#   docker compose down
+#
+# WFS_BIND=0.0.0.0 is set ONLY here so containers can reach each other on the
+# private bridge network. Issuer balances/journal persist in named volumes.
+name: xfs-atm-lab
+
+services:
+  issuer-a:
+    build: .
+    command: ["./issuer", "9100", "A", "/data/issuer_A.db"]
+    environment: { WFS_BIND: "0.0.0.0" }
+    volumes: [ "issuer_a:/data" ]
+    networks: { atmnet: { ipv4_address: 172.28.0.10 } }
+
+  issuer-b:
+    build: .
+    command: ["./issuer", "9200", "B", "/data/issuer_B.db"]
+    environment: { WFS_BIND: "0.0.0.0" }
+    volumes: [ "issuer_b:/data" ]
+    networks: { atmnet: { ipv4_address: 172.28.0.11 } }
+
+  switch:
+    build: .
+    command: ["./acquirer_switch", "9000"]
+    environment: { WFS_BIND: "0.0.0.0" }
+    depends_on: [ issuer-a, issuer-b ]
+    networks: { atmnet: { ipv4_address: 172.28.0.12 } }
+
+networks:
+  atmnet:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.28.0.0/16
+
+volumes:
+  issuer_a:
+  issuer_b:

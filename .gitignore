@@ -1,0 +1,70 @@
+# 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+# ---- build outputs ----
+/build/
+/build-vs/
+/out/
+/switch_sim/build/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+CTestTestfile.cmake
+*.cmake.stamp
+
+# ---- compiled objects / libraries / binaries ----
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.so.*
+*.dylib
+*.dll
+*.exe
+*.pdb
+*.ilk
+*.exp
+
+# binaries the plain Makefiles drop next to sources
+xfs3x/atm_demo
+xfs3x/async_demo
+xfs3x/devices_demo
+switch_sim/issuer
+switch_sim/acquirer_switch
+switch_sim/atm_host_client
+switch_sim/emv_demo
+switch_sim/keyceremony_demo
+
+# ---- runtime state produced when running ----
+*.db
+*.jrnl
+*.log
+audit.log
+issuer_*.db*
+
+# ---- .NET / C# build outputs ----
+bin/
+obj/
+*.pdb
+*.user
+
+# ---- assembled run folder (from start_all.bat / run_gui.bat) ----
+/run/
+
+# ---- packages ----
+*.zip
+*.tar.gz
+*.tgz
+*.msi
+XFS_ATM_Lab-*/
+XFS_ATM_Lab-*.*
+
+# ---- editors / IDEs ----
+.vs/
+.vscode/
+.idea/
+*.user
+CMakeSettings.json
+compile_commands.json
+
+# device firmware NVRAM (runtime state)
+cdm_nvram.txt

@@ -1,0 +1,102 @@
+Windows Registry Editor Version 5.00
+
+; ===========================================================================
+;  XFS Lab — faithful CEN/XFS 3.x registry layout
+; ===========================================================================
+;  This mirrors how a real ATM registers its XFS Service Providers. The Manager
+;  (msxfs.dll, or our libxfs3x/atm_demo) reads:
+;
+;    LOGICAL_SERVICES\<LogicalName>  "provider" -> a key under SERVICE_PROVIDERS
+;    SERVICE_PROVIDERS\<Provider>    "class"    -> device class (CDM/PIN/IDC/SIU)
+;                                    "dllname"  -> the SP DLL to load
+;                                    "vendor_name", "version", ...
+;
+;  On a real ATM the dllname points at a vendor SP; here it points at our own
+;  clean-room simulated SP DLLs. Import with:  reg import xfs_registry.reg
+;  (or run setup\install_windows.ps1). Requires Administrator.
+;
+;  NOTE: these keys only wire up the SIMULATOR in this repo. They reference no
+;  vendor software and grant no capability against real hardware.
+; ---------------------------------------------------------------------------
+
+; ---- top level ----
+[HKEY_LOCAL_MACHINE\SOFTWARE\XFS]
+"CurrentVersion"="3.30"
+
+; ---- logical services (what the application opens by name) ----
+[HKEY_LOCAL_MACHINE\SOFTWARE\XFS\LOGICAL_SERVICES]
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\XFS\LOGICAL_SERVICES\CurrencyDispenser1]
+"provider"="XFSLab_CDM"
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\XFS\LOGICAL_SERVICES\PinPad1]
+"provider"="XFSLab_PIN"
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\XFS\LOGICAL_SERVICES\CardReader1]
+"provider"="XFSLab_IDC"
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\XFS\LOGICAL_SERVICES\SensorsIndicators1]
+"provider"="XFSLab_SIU"
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\XFS\LOGICAL_SERVICES\CashAcceptor1]
+"provider"="XFSLab_CIM"
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\XFS\LOGICAL_SERVICES\ReceiptPrinter1]
+"provider"="XFSLab_PTR"
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\XFS\LOGICAL_SERVICES\Depository1]
+"provider"="XFSLab_DEP"
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\XFS\LOGICAL_SERVICES\Camera1]
+"provider"="XFSLab_CAM"
+
+; ---- service providers (the implementations) ----
+[HKEY_LOCAL_MACHINE\SOFTWARE\XFS\SERVICE_PROVIDERS]
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\XFS\SERVICE_PROVIDERS\XFSLab_CDM]
+"class"="CDM"
+"dllname"="C:\\XFS_Lab\\xfs3x\\sp\\xfslab_cdm.dll"
+"vendor_name"="XFS Lab (teaching)"
+"version"="3.30"
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\XFS\SERVICE_PROVIDERS\XFSLab_PIN]
+"class"="PIN"
+"dllname"="C:\\XFS_Lab\\xfs3x\\sp\\xfslab_pin.dll"
+"vendor_name"="XFS Lab (teaching)"
+"version"="3.30"
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\XFS\SERVICE_PROVIDERS\XFSLab_IDC]
+"class"="IDC"
+"dllname"="C:\\XFS_Lab\\xfs3x\\sp\\xfslab_idc.dll"
+"vendor_name"="XFS Lab (teaching)"
+"version"="3.30"
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\XFS\SERVICE_PROVIDERS\XFSLab_SIU]
+"class"="SIU"
+"dllname"="C:\\XFS_Lab\\xfs3x\\sp\\xfslab_siu.dll"
+"vendor_name"="XFS Lab (teaching)"
+"version"="3.30"
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\XFS\SERVICE_PROVIDERS\XFSLab_CIM]
+"class"="CIM"
+"dllname"="C:\\XFS_Lab\\xfs3x\\sp\\xfslab_cim.dll"
+"vendor_name"="XFS Lab (teaching)"
+"version"="3.30"
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\XFS\SERVICE_PROVIDERS\XFSLab_PTR]
+"class"="PTR"
+"dllname"="C:\\XFS_Lab\\xfs3x\\sp\\xfslab_ptr.dll"
+"vendor_name"="XFS Lab (teaching)"
+"version"="3.30"
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\XFS\SERVICE_PROVIDERS\XFSLab_DEP]
+"class"="DEP"
+"dllname"="C:\\XFS_Lab\\xfs3x\\sp\\xfslab_dep.dll"
+"vendor_name"="XFS Lab (teaching)"
+"version"="3.30"
+
+[HKEY_LOCAL_MACHINE\SOFTWARE\XFS\SERVICE_PROVIDERS\XFSLab_CAM]
+"class"="CAM"
+"dllname"="C:\\XFS_Lab\\xfs3x\\sp\\xfslab_cam.dll"
+"vendor_name"="XFS Lab (teaching)"
+"version"="3.30"
